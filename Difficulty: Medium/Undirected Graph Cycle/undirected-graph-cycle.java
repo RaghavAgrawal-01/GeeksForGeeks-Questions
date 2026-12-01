@@ -1,30 +1,31 @@
 class Solution {
     public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
-        int v = adj.size();
-        boolean[] vis = new boolean[v];
+        int n = adj.size();
+        boolean[] visited = new boolean[n];
 
-        for(int i = 0; i < v; i++) {
-            if (!vis[i]) {
-                if (checkCycle(i, -1, adj, vis)) {
-                    return true;
+        for(int start = 0; start < n; start++) {
+            if(!visited[start]) {
+                Queue<int[]> q = new LinkedList<>();
+                visited[start] = true;
+                q.offer(new int[]{start, -1});
+
+                while(!q.isEmpty()) {
+                    int[] curr = q.poll();
+                    int node = curr[0];
+                    int parent = curr[1];
+
+                    for(int nxt : adj.get(node)) {
+                        if(!visited[nxt]) {
+                            visited[nxt] = true;
+                            q.offer(new int[]{nxt, node});
+                        }
+                        else if(nxt != parent) {
+                            return true;
+                        }
+                    }
                 }
             }
         }
         return false;
     }
-
-    private boolean checkCycle(int node, int parent, ArrayList<ArrayList<Integer>> adj, boolean[] vis) {
-        vis[node] = true;
-
-        for (int neighbor : adj.get(node)) {
-            if (!vis[neighbor]) {
-                if (checkCycle(neighbor, node, adj, vis)) {
-                    return true;
-                }
-            } else if (neighbor != parent) {
-                return true;
-            }
-        }
-        return false;
-    
 }
