@@ -1,58 +1,41 @@
 class Solution {
     public String chooseSwap(String s) {
-        // code here
         int n = s.length();
+        int[] firstPos = new int[26];
+        Arrays.fill(firstPos, -1);
 
-        int[] first = new int[26];
-        for(int i = 0; i < 26; i++)
-        {
-            first[i] = -1;
-        }
-
-        for(int i = 0; i < n; i++)
-        {
+        for(int i = 0; i < n; i++) {
             int idx = s.charAt(i) - 'a';
-            if(first[idx] == -1)
-            {
-                first[idx] = i;
+            if(firstPos[idx] == -1) {
+                firstPos[idx] = i;
             }
         }
 
-        char ch1 = 0, ch2 = 0;
-        boolean found = false;
-
-        for(int i = 0; i < n && !found; i++)
-        {
-            int curr = s.charAt(i) - 'a';
-
-            for(int j = 0; j < curr; j++)
-            {
-                if(first[j] > i)
-                {
-                    ch1 = s.charAt(i);
-                    ch2 = (char)(j + 'a');
-                    found = true;
-                    break;
+        for(int i = 0; i < n; i++) {
+            char cur = s.charAt(i);
+            int curCode = cur - 'a';
+            for(int candCode = 0; candCode < curCode; candCode++) {
+                if(firstPos[candCode] > i) {
+                    char c1 = cur;
+                    char c2 = (char) ('a' + candCode);
+                    StringBuilder sb = new StringBuilder(n);
+                    for(int j = 0; j < n; j++) {
+                        char ch = s.charAt(j);
+                        if(ch == c1) {
+                            sb.append(c2);
+                        }
+                        else if(ch == c2) {
+                            sb.append(c1);
+                        }
+                        else {
+                            sb.append(ch);
+                        }
+                    }
+                    return sb.toString();
                 }
             }
         }
 
-        if(!found) return s;
-
-        char[] arr = s.toCharArray();
-
-        for(int i = 0; i < n; i++)
-        {
-            if(arr[i] == ch1)
-            {
-                arr[i] = ch2;
-            }
-            else if(arr[i] == ch2)
-            {
-                arr[i] = ch1;
-            }
-        }
-
-        return new String(arr);
+        return s;
     }
 }
