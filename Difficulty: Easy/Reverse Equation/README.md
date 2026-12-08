@@ -1,0 +1,7 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/reversing-the-equation2205/1">Reverse Equation</a></h2><h3>Difficulty Level : Difficulty: Easy</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 14pt;">Given a mathematical equation represented by a string <strong>s</strong> that contains only digits (0-9) and the operators +, -, *, and /, reverse the entire equation such that the order of the numbers and operators is reversed, but the internal digits of each individual number remain in their original order.</span></p><p><span style="font-size: 18px;"><strong>Examples:</strong></span></p><pre><span style="font-size: 18px;"><strong>Input: </strong><span style="font-size: 14pt;">s </span>= "20-3+5*2"
+<strong>Output:</strong> 2*5+3-20
+<strong>Explanation</strong>: The equation is reversed with numbers remaining the same.</span>
+</pre><pre><span style="font-size: 18px;"><strong>Input</strong>: <span style="font-size: 14pt;">s</span> = "5+2*56-2/4"
+<strong>Output:</strong> 4/2-56*2+5
+<strong>Explanation</strong>: The equation is reversed with numbers remaining the same.</span>
+</pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Strings</code>&nbsp;<code>Stack</code>&nbsp;
