@@ -1,4 +1,3 @@
-
 class Solution {
     public ArrayList<Integer> maxOfMins(int[] arr) {
         // Your code here
