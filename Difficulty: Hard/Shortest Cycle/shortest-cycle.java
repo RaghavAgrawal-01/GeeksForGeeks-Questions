@@ -1,45 +1,40 @@
-// bfs for every node
-// Time Complexity: O(V * (V + E))
-// Auxiliary Space: O(V)
-
 class Solution {
-    public int shortCycle(int V, int[][] edges) {
-        // Step 1: Build adjacency list
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-        for (int i = 0; i < V; i++) {
-            adj.add(new ArrayList<>());
-        }
-        for (int[] e : edges) {
-            adj.get(e[0]).add(e[1]);
-            adj.get(e[1]).add(e[0]);
-        }
+    public int shortCycle(ArrayList<ArrayList<Integer>> adj) {
+        int n = adj.size();
+        int ans = Integer.MAX_VALUE;
 
-        int shortest = Integer.MAX_VALUE;
-
-        // Step 2: BFS from every vertex
-        for (int start = 0; start < V; start++) {
-            int[] dist = new int[V];
+        for(int start = 0; start < n; start++) {
+            int[] dist = new int[n];
+            int[] parent = new int[n];
             Arrays.fill(dist, -1);
-            Queue<Integer> q = new LinkedList<>();
+            Arrays.fill(parent, -1);
 
-            q.add(start);
+            ArrayDeque<Integer> q = new ArrayDeque<>();
             dist[start] = 0;
+            q.offer(start);
 
-            while (!q.isEmpty()) {
-                int u = q.poll(); //curr vert
-                for (int v : adj.get(u)) { //neigh
-                    if (dist[v] == -1) {  
-                        // First time visiting v
+            while(!q.isEmpty()) {
+                int u = q.poll();
+                if(dist[u] * 2 >= ans) {
+                    continue;
+                }
+
+                for(int v : adj.get(u)) {
+                    if(dist[v] == -1) {
                         dist[v] = dist[u] + 1;
-                        q.add(v);
-                    } else if (dist[v] >= dist[u]) {
-                        // Already visited and not parent => cycle found
-                        shortest = Math.min(shortest, dist[v] + dist[u] + 1);
+                        parent[v] = u;
+                        q.offer(v);
+                    }
+                    else if(v != parent[u]) {
+                        int cycleLen = dist[u] + dist[v] + 1;
+                        if(cycleLen < ans) {
+                            ans = cycleLen;
+                        }
                     }
                 }
             }
         }
 
-        return (shortest == Integer.MAX_VALUE) ? -1 : shortest;
+        return ans == Integer.MAX_VALUE ? -1 : ans;
     }
 }
