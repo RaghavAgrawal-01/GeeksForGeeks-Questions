@@ -1,97 +1,133 @@
-class Solution {
-    int reachableRooms(int n, int gates[][]) {
+class Solution{
+    public int reachableRooms(int n, int[][] gates){
         ArrayList<ArrayList<Integer>> adj = new ArrayList<>(n + 1);
-        ArrayList<ArrayList<Integer>> rev = new ArrayList<>(n + 1);
-        for(int i = 0; i <= n; i++) {
+        ArrayList<ArrayList<Integer>> revAdj = new ArrayList<>(n + 1);
+        for(int i = 0; i <= n; i++)
+        {
             adj.add(new ArrayList<>());
-            rev.add(new ArrayList<>());
+            revAdj.add(new ArrayList<>());
         }
-        for(int[] g : gates) {
+
+        for(int[] g : gates)
+        {
             int u = g[0];
             int v = g[1];
             adj.get(u).add(v);
-            rev.get(v).add(u);
+            revAdj.get(v).add(u);
         }
+
         boolean[] visited = new boolean[n + 1];
         int[] order = new int[n];
         int orderIdx = 0;
-        for(int start = 1; start <= n; start++)
+
+        for(int i = 1; i <= n; i++)
         {
-            if(visited[start]) {
-                continue;
-            }
-            visited[start] = true;
-            Deque<int[]> st = new ArrayDeque<>();
-            st.push(new int[]{start, 0});
-            while(!st.isEmpty())
+            if(!visited[i])
             {
-                int[] cur = st.peek();
-                int u = cur[0];
-                int idx = cur[1];
-                ArrayList<Integer> nbrs = adj.get(u);
-                if(idx < nbrs.size()) {
-                    cur[1] = idx + 1;
-                    int nxt = nbrs.get(idx);
-                    if(!visited[nxt]) {
-                        visited[nxt] = true;
-                        st.push(new int[]{nxt, 0});
-                    }
-                }
-                else {
-                    order[orderIdx++] = u;
-                    st.pop();
-                }
+                orderIdx = dfsOrder(i, adj, visited, order, orderIdx);
             }
         }
+
         int[] comp = new int[n + 1];
         Arrays.fill(comp, -1);
-        ArrayList<Integer> compSize = new ArrayList<>();
-        int compId = 0;
-        for(int i = orderIdx - 1; i >= 0; i--)
+        int[] compSize = new int[n + 1];
+        int cid = 0;
+
+        for(int idx = n - 1; idx >= 0; idx--)
         {
-            int start = order[i];
-            if(comp[start] != -1) {
+            int start = order[idx];
+            if(comp[start] != -1)
+            {
                 continue;
             }
-            comp[start] = compId;
             int size = 0;
-            Deque<Integer> q = new ArrayDeque<>();
-            q.offer(start);
-            while(!q.isEmpty())
+            ArrayDeque<Integer> stack = new ArrayDeque<>();
+            comp[start] = cid;
+            stack.push(start);
+
+            while(!stack.isEmpty())
             {
-                int u = q.poll();
+                int u = stack.pop();
                 size++;
-                for(int prev : rev.get(u))
+                for(int v : revAdj.get(u))
                 {
-                    if(comp[prev] == -1) {
-                        comp[prev] = compId;
-                        q.offer(prev);
+                    if(comp[v] == -1)
+                    {
+                        comp[v] = cid;
+                        stack.push(v);
                     }
                 }
             }
-            compSize.add(size);
-            compId++;
+
+            compSize[cid] = size;
+            cid++;
         }
-        int[] condOut = new int[compId];
+
+        boolean[] hasOutEdge = new boolean[cid];
         for(int u = 1; u <= n; u++)
         {
             int cu = comp[u];
-            for(int v : adj.get(u)) {
+            for(int v : adj.get(u))
+            {
                 int cv = comp[v];
-                if(cu != cv) {
-                    condOut[cu]++;
+                if(cu != cv)
+                {
+                    hasOutEdge[cu] = true;
                 }
             }
         }
-        int sinkComp = -1;
+
         int sinkCount = 0;
-        for(int c = 0; c < compId; c++)
+        int sinkComp = -1;
+        for(int c = 0; c < cid; c++)
         {
-            if(condOut[c] == 0) {
-                sinkComp = c;
+            if(!hasOutEdge[c])
+            {
                 sinkCount++;
+                sinkComp = c;
             }
         }
-        return sinkCount == 1 ? compSize.get(sinkComp) : 0;
+
+        if(sinkCount == 1)
+        {
+            return compSize[sinkComp];
+        }
+        return 0;
+    }
+
+    private int dfsOrder(int start, ArrayList<ArrayList<Integer>> adj, boolean[] visited, int[] order, int orderIdx)
+    {
+        int n = adj.size() - 1;
+        int[] uStack = new int[n + 1];
+        int[] edgeIdx = new int[n + 1];
+        int top = 0;
+
+        visited[start] = true;
+        uStack[top] = start;
+        edgeIdx[top] = 0;
+
+        while(top >= 0)
+        {
+            int u = uStack[top];
+            ArrayList<Integer> neighbors = adj.get(u);
+            if(edgeIdx[top] < neighbors.size())
+            {
+                int v = neighbors.get(edgeIdx[top]++);
+                if(!visited[v])
+                {
+                    visited[v] = true;
+                    top++;
+                    uStack[top] = v;
+                    edgeIdx[top] = 0;
+                }
+            }
+            else
+            {
+                order[orderIdx++] = u;
+                top--;
+            }
+        }
+
+        return orderIdx;
     }
 }
