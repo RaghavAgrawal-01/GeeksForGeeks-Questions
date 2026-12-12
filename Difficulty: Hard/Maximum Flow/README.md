@@ -1,0 +1,12 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/find-the-maximum-flow2126/1">Maximum Flow</a></h2><h3>Difficulty Level : Difficulty: Hard</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given a flow network represented as a directed graph with <strong>V</strong> vertices and edges are represented as 2d array edges, where <strong>edges[i]</strong> =<strong> [u, v, w]</strong> denotes a directed edge from vertex u to vertex v with capacity w, find the maximum flow that can be sent from the source vertex 1 to the sink vertex V.</span></p><p><span style="font-size: 18px;">The flow through an edge cannot exceed its capacity. The maximum flow is the largest amount of flow that can be transferred from the source to the sink while satisfying all capacity constraints.</span></p><p><span style="font-size: 18px;"><strong>Examples:</strong></span></p><pre><span style="font-size: 14pt;"><strong>Input:</strong> V = 4, edges[][] = [[1, 2, 8], [1, 3, 10], [2, 4, 2], [3, 4, 3]]
+<strong>Output:</strong> 5 <br><strong>Explanation: </strong><br><img src="https://media.geeksforgeeks.org/img-practice/prod/addEditProblem/930160/Web/Other/blobid2_1782300050.png" width="149" height="145"><br>The flow can be sent through the following paths:
+1 -&gt; 2 -&gt; 4 carrying min(8, 2) = 2 units of flow.
+1 -&gt; 3 -&gt; 4 carrying min(10, 3) = 3 units of flow.
+Therefore, the maximum flow from vertex 1 to vertex 4 is: 2 + 3 = 5.</span>
+</pre><pre><span style="font-size: 18px;"><strong>Input:</strong> V = 5, edges[][] = [[1, 2, 5], [1, 3, 4], [2, 4, 3], [2, 5, 2], [3, 4, 2], [4, 5, 5]]
+<strong>Output:</strong> 7
+<strong>Explanation:</strong><br><img src="https://media.geeksforgeeks.org/img-practice/prod/addEditProblem/930160/Web/Other/blobid3_1782300187.png" width="210" height="122"> <br>The flow can be sent through the following paths:
+1 -&gt; 2 -&gt; 5 carrying 2 units of flow.
+1 -&gt; 2 -&gt; 4 -&gt; 5 carrying 3 units of flow.
+1 -&gt; 3 -&gt; 4 -&gt; 5 carrying 2 units of flow.
+Therefore, the maximum flow from vertex 1 to vertex 5 is: 2 + 3 + 2 = 7.</span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Graph</code>&nbsp;
