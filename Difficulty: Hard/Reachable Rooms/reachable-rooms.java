@@ -40,6 +40,7 @@ class Solution{
             {
                 continue;
             }
+
             int size = 0;
             ArrayDeque<Integer> stack = new ArrayDeque<>();
             comp[start] = cid;
