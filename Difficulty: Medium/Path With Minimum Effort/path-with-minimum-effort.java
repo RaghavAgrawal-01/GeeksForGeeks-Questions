@@ -1,28 +1,48 @@
-class Solution {
-    public int minCostPath(int[][] mat) {
-        int n = mat.length, m = mat[0].length;
-        int[][] dist = new int[n][m];
-        for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
-        pq.offer(new int[]{0, 0, 0});
+class Solution{
+    public int minCostPath(int[][] mat){
+        int rows = mat.length;
+        int cols = mat[0].length;
+        int[][] dist = new int[rows][cols];
+        for(int r = 0; r < rows; r++)
+        {
+            Arrays.fill(dist[r], Integer.MAX_VALUE);
+        }
         dist[0][0] = 0;
-        int[] dx = {-1, 1, 0, 0}, dy = {0, 0, -1, 1};
-        while (!pq.isEmpty()) {
-            int[] curr = pq.poll();
-            int d = curr[0], x = curr[1], y = curr[2];
-            if (x == n - 1 && y == m - 1) return d;
-            if (d > dist[x][y]) continue;
-            for (int i = 0; i < 4; i++) {
-                int nx = x + dx[i], ny = y + dy[i];
-                if (nx >= 0 && nx < n && ny >= 0 && ny < m) {
-                    int nd = Math.max(d, Math.abs(mat[nx][ny] - mat[x][y]));
-                    if (nd < dist[nx][ny]) {
-                        dist[nx][ny] = nd;
-                        pq.offer(new int[]{nd, nx, ny});
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[2], b[2]));
+        pq.offer(new int[]{0, 0, 0});
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
+        while(!pq.isEmpty()){
+            int[] cur = pq.poll();
+            int r = cur[0];
+            int c = cur[1];
+            int eff = cur[2];
+
+            if(eff > dist[r][c])
+            {
+                continue;
+            }
+            if(r == rows - 1 && c == cols - 1)
+            {
+                return eff;
+            }
+            int curVal = mat[r][c];
+            for(int d = 0; d < 4; d++)
+            {
+                int nr = r + dr[d];
+                int nc = c + dc[d];
+                if(nr >= 0 && nr < rows && nc >= 0 && nc < cols)
+                {
+                    int stepDiff = Math.abs(curVal - mat[nr][nc]);
+                    int nextEff = Math.max(eff, stepDiff);
+                    if(nextEff < dist[nr][nc])
+                    {
+                        dist[nr][nc] = nextEff;
+                        pq.offer(new int[]{nr, nc, nextEff});
                     }
                 }
             }
         }
-        return dist[n - 1][m - 1];
+        return dist[rows - 1][cols - 1];
     }
 }
