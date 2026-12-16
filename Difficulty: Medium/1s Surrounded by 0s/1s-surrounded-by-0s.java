@@ -1,58 +1,62 @@
-class Solution {
-    int[] dx = {-1, 1, 0, 0};
-    int[] dy = {0, 0, -1, 1};
-    void dfs(int x, int y, int[][] grid, boolean[][] vis) {
-        int n = grid.length;
-        int m = grid[0].length;
-        vis[x][y] = true;
-        for(int k = 0; k < 4; k++)
+class Solution{
+    public int cntOnes(int[][] grid){
+        if(grid == null || grid.length == 0 || grid[0].length == 0)
         {
-            int nx = x + dx[k];
-            int ny = y + dy[k];
-            if(nx >= 0 && ny >= 0 && nx < n && ny < m &&
-                grid[nx][ny] == 1 && !vis[nx][ny]) {
-                dfs(nx, ny, grid, vis);
-            }
-        }
-    }
-
-    int cntOnes(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
-        boolean[][] vis = new boolean[n][m];
-        for(int i = 0; i < n; i++)
-        {
-
-            if(grid[i][0] == 1 && !vis[i][0]) {
-                dfs(i, 0, grid, vis);
-            }
-
-            if(grid[i][m - 1] == 1 && !vis[i][m - 1]) {
-                dfs(i, m - 1, grid, vis);
-            }
+            return 0;
         }
 
-        for(int j = 0; j < m; j++) 
-        {
-            if(grid[0][j] == 1 && !vis[0][j]) {
-                dfs(0, j, grid, vis);
-            }
+        int rows = grid.length;
+        int cols = grid[0].length;
+        boolean[][] visited = new boolean[rows][cols];
+        ArrayDeque<Integer> q = new ArrayDeque<>();
 
-            if(grid[n - 1][j] == 1 && !vis[n - 1][j])
+        for(int r = 0; r < rows; r++)
+        {
+            for(int c = 0; c < cols; c++)
             {
-                dfs(n - 1, j, grid, vis);
-            }
-        }
-        int count = 0;
-        for(int i = 0; i < n; i++)
-        {
-            for(int j = 0; j < m; j++)
-            {
-                if(grid[i][j] == 1 && !vis[i][j]) {
-                    count++;
+                boolean isBorder = (r == 0 || r == rows - 1 || c == 0 || c == cols - 1);
+                if(isBorder && grid[r][c] == 1 && !visited[r][c])
+                {
+                    visited[r][c] = true;
+                    q.offer(r * cols + c);
                 }
             }
         }
-        return count;
+
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
+
+        while(!q.isEmpty())
+        {
+            int cell = q.poll();
+            int r = cell / cols;
+            int c = cell % cols;
+
+            for(int d = 0; d < 4; d++)
+            {
+                int nr = r + dr[d];
+                int nc = c + dc[d];
+                if(nr >= 0 && nr < rows && nc >= 0 && nc < cols)
+                {
+                    if(grid[nr][nc] == 1 && !visited[nr][nc])
+                    {
+                        visited[nr][nc] = true;
+                        q.offer(nr * cols + nc);
+                    }
+                }
+            }
+        }
+        int trapped = 0;
+        for(int r = 1; r < rows - 1; r++)
+        {
+            for(int c = 1; c < cols - 1; c++)
+            {
+                if(grid[r][c] == 1 && !visited[r][c])
+                {
+                    trapped++;
+                }
+            }
+        }
+        return trapped;
     }
 }
