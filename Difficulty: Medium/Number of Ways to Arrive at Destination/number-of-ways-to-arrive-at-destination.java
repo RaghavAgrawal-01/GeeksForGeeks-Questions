@@ -1,38 +1,59 @@
-class Solution {
-    public int countPaths(int V, int[][] edges) {
-        List<List<int[]>> adj = new ArrayList<>();
-        for(int i = 0; i < V; i++) adj.add(new ArrayList<>());
-        for(int[] e : edges)
+class Solution{
+    public int countPaths(ArrayList<ArrayList<ArrayList<Integer>>> adj){
+        int n = adj.size();
+        if(n == 0)
         {
-            adj.get(e[0]).add(new int[]{e[1], e[2]});
-            adj.get(e[1]).add(new int[]{e[0], e[2]});
+            return 0;
         }
-        long[] dist = new long[V], ways = new long[V];
+        if(n == 1)
+        {
+            return 1;
+        }
+
+        long[] dist = new long[n];
+        long[] ways = new long[n];
         Arrays.fill(dist, Long.MAX_VALUE);
-        dist[0] = 0;
-        ways[0] = 1;
+
+        dist[0] = 0L;
+        ways[0] = 1L;
+
         PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
-        pq.offer(new long[]{0, 0});
-        int MOD = 1_000_000_007;
+        pq.offer(new long[]{0L, 0L});
+
         while(!pq.isEmpty())
         {
-            long[] top = pq.poll();
-            long d = top[0];
-            int u = (int) top[1];
-            if(d > dist[u]) continue;
-            for(int[] nxt : adj.get(u))
+            long[] cur = pq.poll();
+            long d = cur[0];
+            int u = (int) cur[1];
+
+            if(d > dist[u])
             {
-                int v = nxt[0], w = nxt[1];
-                if(d + w < dist[v]){
-                    dist[v] = d + w;
+                continue;
+            }
+
+            for(ArrayList<Integer> edge : adj.get(u))
+            {
+                int v = edge.get(0);
+                long t = edge.get(1);
+                long nd = d + t;
+
+                if(nd < dist[v])
+                {
+                    dist[v] = nd;
                     ways[v] = ways[u];
-                    pq.offer(new long[]{dist[v], v});
+                    pq.offer(new long[]{nd, v});
                 }
-                else if(d + w == dist[v]){
-                    ways[v] = (ways[v] + ways[u]) % MOD;
+                else if(nd == dist[v])
+                {
+                    ways[v] += ways[u];
                 }
             }
         }
-        return (int) ways[V - 1];
+
+        if(dist[n - 1] == Long.MAX_VALUE)
+        {
+            return 0;
+        }
+        return (int) ways[n - 1];
     }
 }
