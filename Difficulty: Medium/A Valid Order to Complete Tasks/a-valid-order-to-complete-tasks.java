@@ -1,44 +1,46 @@
-class Solution {
-    public ArrayList<Integer> findOrder(int n, int[][] prerequisites) {
-        // code here
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-        for(int i = 0; i < n; i++) {
+class Solution{
+    public ArrayList<Integer> findOrder(int n, int[][] pre){
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>(n);
+        for(int i = 0; i < n; i++)
+        {
             adj.add(new ArrayList<>());
         }
 
-        for(int[] pre : prerequisites) {
-            int course = pre[0];
-            int prereq = pre[1];
-            adj.get(prereq).add(course);
+        int[] inDegree = new int[n];
+        for(int[] p : pre)
+        {
+            int task = p[0];
+            int prereq = p[1];
+            adj.get(prereq).add(task);
+            inDegree[task]++;
         }
 
-        int[] indegree = new int[n];
-        for(int i = 0; i < n; i++) {
-            for(int neighbor : adj.get(i)) {
-                indegree[neighbor]++;
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        for(int i = 0; i < n; i++)
+        {
+            if(inDegree[i] == 0)
+            {
+                q.offer(i);
             }
         }
 
-        Queue<Integer> q = new LinkedList<>();
-        for(int i = 0; i < n; i++) {
-            if(indegree[i] == 0) {
-                q.add(i);
-            }
-        }
-
-        ArrayList<Integer> order = new ArrayList<>();
-        while(!q.isEmpty()) {
-            int curr = q.poll();
-            order.add(curr);
-            for(int neighbor : adj.get(curr)) {
-                indegree[neighbor]--;
-                if(indegree[neighbor] == 0) {
-                    q.add(neighbor);
+        ArrayList<Integer> order = new ArrayList<>(n);
+        while(!q.isEmpty())
+        {
+            int cur = q.poll();
+            order.add(cur);
+            for(int next : adj.get(cur))
+            {
+                inDegree[next]--;
+                if(inDegree[next] == 0)
+                {
+                    q.offer(next);
                 }
             }
         }
 
-        if(order.size() != n) {
+        if(order.size() != n)
+        {
             return new ArrayList<>();
         }
         return order;
