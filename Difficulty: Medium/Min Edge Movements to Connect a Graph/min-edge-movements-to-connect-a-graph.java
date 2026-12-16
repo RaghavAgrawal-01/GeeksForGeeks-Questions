@@ -1,59 +1,48 @@
-class Solution {
-    class DisjointSet {
-        int[] parent, rank;
-        public DisjointSet(int n) {
-            parent = new int[n];
-            rank = new int[n];
-            for(int i = 0; i < n; i++)
-            {
-                parent[i] = i;
-            }
+class Solution{
+    public int minEdgesReq(int V, int[][] edges){
+        if(V <= 1){
+            return 0;
         }
-        public int find(int i)
-        {
-            if(parent[i] == i) return i;
-            return parent[i] = find(parent[i]);
+        int[] parent = new int[V];
+        int[] rank = new int[V];
+        for(int i = 0; i < V; i++){
+            parent[i] = i;
         }
-        public boolean union(int u, int v) {
-            int rootU = find(u), rootV = find(v);
-            if(rootU != rootV) {
-                if(rank[rootU] < rank[rootV])
-                {
-                    parent[rootU] = rootV;
-                }
-                else if (rank[rootU] > rank[rootV]) {
-                    parent[rootV] = rootU;
-                }
-                else {
-                    parent[rootV] = rootU;
-                    rank[rootU]++;
-                }
-                return true;
-            }
-            return false;
-        }
-    }
-    int minEdgesReq(int n, int[][] edges) {
-        // code here
-        if(edges.length < n - 1) return -1;
-        DisjointSet ds = new DisjointSet(n);
+        int components = V;
         int extraEdges = 0;
-        for(int[] edge : edges)
-        {
-            if(!ds.union(edge[0], edge[1]))
-            {
+        for(int[] e : edges){
+            int u = e[0];
+            int v = e[1];
+            int ru = find(parent, u);
+            int rv = find(parent, v);
+            if(ru == rv){
                 extraEdges++;
             }
-        }
-        int components = 0;
-        for(int i = 0; i < n; i++) 
-        {
-            if(ds.find(i) == i) {
-                components++;
+            else{
+                if(rank[ru] < rank[rv]){
+                    parent[ru] = rv;
+                }
+                else if(rank[rv] < rank[ru]){
+                    parent[rv] = ru;
+                }
+                else{
+                    parent[rv] = ru;
+                    rank[ru]++;
+                }
+                components--;
             }
         }
-
-        int requiredEdges = components - 1;
-        return (extraEdges >= requiredEdges) ? requiredEdges : -1;
+        int needed = components - 1;
+        if(extraEdges >= needed){
+            return needed;
+        }
+        return -1;
+    }
+    private int find(int[] parent, int x){
+        while(parent[x] != x){
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
     }
 }
