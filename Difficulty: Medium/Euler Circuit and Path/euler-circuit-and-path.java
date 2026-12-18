@@ -45,8 +45,7 @@ class Solution{
         if(oddCount == 0){
             return 2;
         }
-        if(oddCount == 2)
-        {
+        if(oddCount == 2){
             return 1;
         }
         return 0;
