@@ -34,7 +34,6 @@ class Solution{
             int cell = q.poll();
             int r = cell / n;
             int c = cell % n;
-
             for(int d = 0; d < 4; d++)
             {
                 int nr = r + dr[d];
