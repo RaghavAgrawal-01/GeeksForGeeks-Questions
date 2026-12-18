@@ -1,12 +1,10 @@
 class Solution{
     public int countPaths(ArrayList<ArrayList<ArrayList<Integer>>> adj){
         int n = adj.size();
-        if(n == 0)
-        {
+        if(n == 0){
             return 0;
         }
-        if(n == 1)
-        {
+        if(n == 1){
             return 1;
         }
 
