@@ -18,8 +18,7 @@ class Solution{
         ArrayDeque<Integer> q = new ArrayDeque<>();
         for(int i = 0; i < n; i++)
         {
-            if(inDegree[i] == 0)
-            {
+            if(inDegree[i] == 0){
                 q.offer(i);
             }
         }
