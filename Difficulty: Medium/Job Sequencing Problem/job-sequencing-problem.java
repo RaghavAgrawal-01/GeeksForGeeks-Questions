@@ -23,7 +23,6 @@ class Solution {
         while(!minHeap.isEmpty()) {
             totalProfit += minHeap.poll();
         }
-
         ArrayList<Integer> ans = new ArrayList<>();
         ans.add(count);
         ans.add(totalProfit);
