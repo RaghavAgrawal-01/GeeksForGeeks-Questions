@@ -14,7 +14,6 @@ class Solution {
         return dp[i][sum] = include+exclude;
     }
     public int count(int coins[], int sum) {
-        // code here.
         int c= coins.length;
         dp= new int[c+1][sum+1];
         for(int[] row:dp)
