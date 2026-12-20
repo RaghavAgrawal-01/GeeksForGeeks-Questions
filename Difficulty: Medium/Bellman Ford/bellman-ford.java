@@ -1,31 +1,50 @@
-import java.util.ArrayList;
-import java.util.Arrays;
+class Solution
+{
+    public ArrayList<Integer> bellmanFord(int V, int[][] edges, int src)
+    {
+        final int INF = 100000000;
+        int[] dist = new int[V];
+        Arrays.fill(dist, INF);
+        dist[src] = 0;
 
-class Solution{
-    public ArrayList<Integer> bellmanFord(int V,int[][] edges,int src){
-        int[] dist=new int[V];
-        Arrays.fill(dist,100000000);
-        dist[src]=0;
-        for(int i=0;i<V-1;i++){
-            for(int[] edge:edges){
-                int u=edge[0],v=edge[1],w=edge[2];
-                if(dist[u]!=100000000&&dist[u]+w<dist[v]){
-                    dist[v]=dist[u]+w;
+        for(int i = 0; i < V - 1; i++)
+        {
+            boolean updated = false;
+            for(int[] e : edges)
+            {
+                int u = e[0];
+                int v = e[1];
+                int w = e[2];
+                if(dist[u] != INF && dist[u] + w < dist[v])
+                {
+                    dist[v] = dist[u] + w;
+                    updated = true;
                 }
             }
-        }
-        for(int[] edge:edges){
-            int u=edge[0],v=edge[1],w=edge[2];
-            if(dist[u]!=100000000&&dist[u]+w<dist[v]){
-                ArrayList<Integer> negativeCycle=new ArrayList<>();
-                negativeCycle.add(-1);
-                return negativeCycle;
+            if(!updated)
+            {
+                break;
             }
         }
-        ArrayList<Integer> result=new ArrayList<>();
-        for(int i=0;i<V;i++){
-            result.add(dist[i]);
+
+        for(int[] e : edges)
+        {
+            int u = e[0];
+            int v = e[1];
+            int w = e[2];
+            if(dist[u] != INF && dist[u] + w < dist[v])
+            {
+                ArrayList<Integer> negCycle = new ArrayList<>();
+                negCycle.add(-1);
+                return negCycle;
+            }
         }
-        return result;
+
+        ArrayList<Integer> ans = new ArrayList<>(V);
+        for(int d : dist)
+        {
+            ans.add(d);
+        }
+        return ans;
     }
 }
