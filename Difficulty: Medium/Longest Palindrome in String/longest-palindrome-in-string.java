@@ -1,34 +1,43 @@
-class Solution {
-    static String expandAroundCenter(String s, int left, int right)
+class Solution
+{
+    static String longestPalindrome(String s)
     {
-        while(left>=0 && right<s.length() && s.charAt(left) == s.charAt(right))
+        int n = s.length();
+        if(n <= 1)
         {
-            left--;
-            right++;
+            return s;
         }
-        return s.substring(left+1, right);
-    }
-    static String longestPalindrome(String s) {
-        if(s==null || s.length()==0)
+        int bestStart = 0;
+        int bestLen = 1;
+        for(int i = 0; i < n; i++)
         {
-            return "";
-        }
-        String longestPalin="";
-        for(int i=0; i<s.length(); i++)
-        {
-            // odd length palindromes(single character center)
-            String pal1=expandAroundCenter(s,i,i);
-            if(pal1.length() > longestPalin.length())
+            int left = i;
+            int right = i;
+            while(left >= 0 && right < n && s.charAt(left) == s.charAt(right))
             {
-                longestPalin = pal1;
+                int curLen = right - left + 1;
+                if(curLen > bestLen)
+                {
+                    bestStart = left;
+                    bestLen = curLen;
+                }
+                left--;
+                right++;
             }
-            //even length palindromes (two character center)
-            String pal2=expandAroundCenter(s,i,i+1);
-            if(pal2.length() > longestPalin.length())
+            left = i;
+            right = i + 1;
+            while(left >= 0 && right < n && s.charAt(left) == s.charAt(right))
             {
-                longestPalin = pal2;
+                int curLen = right - left + 1;
+                if(curLen > bestLen)
+                {
+                    bestStart = left;
+                    bestLen = curLen;
+                }
+                left--;
+                right++;
             }
         }
-        return longestPalin;
+        return s.substring(bestStart, bestStart + bestLen);
     }
 }
