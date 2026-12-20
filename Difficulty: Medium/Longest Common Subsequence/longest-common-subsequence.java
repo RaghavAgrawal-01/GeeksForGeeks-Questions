@@ -1,34 +1,44 @@
-class Solution {
-    static int lcs(String s1, String s2) {
-        // code here
-        char c1[] = s1.toCharArray();
-        char c2[] = s2.toCharArray();
-        int m = s1.length();
-        int n = s2.length();
-        int memo[][] = new int[m+1][n+1];
-        for(int []row:memo)
-        {
-            Arrays.fill(row,-1);
-        }
-            return subseq(c1, c2, m, n, memo);
-    }
-    static int subseq(char s1[], char s2[], int m, int n, int memo[][])
+class Solution
+{
+    public int lcs(String s1, String s2)
     {
-        if(m==0 || n==0)
+        int n = s1.length();
+        int m = s2.length();
+        if(n == 0 || m == 0)
         {
-            return memo[m][n]=0;
+            return 0;
         }
-        if(memo[m][n]!=-1)
+        if(n < m)
         {
-            return memo[m][n];
+            String tmp = s1;
+            s1 = s2;
+            s2 = tmp;
+            int tLen = n;
+            n = m;
+            m = tLen;
         }
-        if(s1[m-1] == s2[n-1])
+        int[] dp = new int[m + 1];
+        for(int i = 0; i < n; i++)
         {
-            memo[m][n] = 1+ subseq(s1, s2, m-1, n-1, memo);
+            char c1 = s1.charAt(i);
+            int prev = 0;
+            for(int j = 0; j < m; j++)
+            {
+                int temp = dp[j + 1];
+                if(c1 == s2.charAt(j))
+                {
+                    dp[j + 1] = prev + 1;
+                }
+                else
+                {
+                    if(dp[j] > dp[j + 1])
+                    {
+                        dp[j + 1] = dp[j];
+                    }
+                }
+                prev = temp;
+            }
         }
-        else{
-            memo[m][n]=Math.max(subseq(s1, s2, m, n-1, memo), subseq(s1, s2, m-1, n, memo));
-        }
-        return memo[m][n];
+        return dp[m];
     }
 }
