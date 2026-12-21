@@ -1,17 +1,24 @@
-class Solution {
-    public int findDuplicate(int[] a) {
-        // code here
-        int s=a[0], f=a[0];
-        do{
-            s=a[s];
-            f=a[a[f]];
-        }while(s!=f);
-        f=a[0];
-        while(s!=f)
+class Solution
+{
+    public int findDuplicate(int[] arr)
+    {
+        int slow = arr[0];
+        int fast = arr[0];
+
+        do
         {
-            s=a[s];
-            f=a[f];
+            slow = arr[slow];
+            fast = arr[arr[fast]];
         }
-        return s;
+        while(slow != fast);
+
+        slow = arr[0];
+        while(slow != fast)
+        {
+            slow = arr[slow];
+            fast = arr[fast];
+        }
+
+        return slow;
     }
 }
