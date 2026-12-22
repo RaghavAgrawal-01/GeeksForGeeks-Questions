@@ -1,19 +1,31 @@
-class Solution {
-    public boolean isPalinSent(String s) {
-        // code here
-        int i=0, j=s.length()-1;
-        while(i<j)
+class Solution
+{
+    public boolean isPalinSent(String s)
+    {
+        int left = 0;
+        int right = s.length() - 1;
+
+        while(left < right)
         {
-            if(!Character.isLetterOrDigit(s.charAt(i))) i++;
-            else if(!Character.isLetterOrDigit(s.charAt(j)))
-                j--;
-            else if(Character.toLowerCase(s.charAt(i)) == Character.toLowerCase(s.charAt(j)))
+            while(left < right && !Character.isLetterOrDigit(s.charAt(left)))
             {
-                i++;
-                j--;
+                left++;
             }
-            else{
-                return false;
+            while(left < right && !Character.isLetterOrDigit(s.charAt(right)))
+            {
+                right--;
+            }
+
+            if(left < right)
+            {
+                char a = Character.toLowerCase(s.charAt(left));
+                char b = Character.toLowerCase(s.charAt(right));
+                if(a != b)
+                {
+                    return false;
+                }
+                left++;
+                right--;
             }
         }
         return true;
