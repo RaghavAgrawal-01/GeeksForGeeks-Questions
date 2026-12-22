@@ -17,7 +17,6 @@ class Solution
                 second = val;
             }
         }
-
         return first + second;
     }
 }
