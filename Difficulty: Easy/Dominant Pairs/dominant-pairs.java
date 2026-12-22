@@ -1,18 +1,37 @@
-class Solution {
-    public int dominantPairs(int[] arr) {
+class Solution
+{
+    public int dominantPairs(int[] arr)
+    {
         int n = arr.length;
-        int mid = n / 2;
-        Arrays.sort(arr, 0, mid);
-        Arrays.sort(arr, mid, n);
-        int count = 0;
-        int j = mid;
-        for(int i = 0; i < mid; i++)
+        int half = n / 2;
+
+        int[] right = new int[half];
+        for(int j = 0; j < half; j++)
         {
-            while(j < n && arr[i] >= 5 * arr[j]) {
-                j++;
-            }
-            count += (j - mid);
+            right[j] = arr[half + j];
         }
-        return count;
+        Arrays.sort(right);
+
+        int ans = 0;
+        for(int i = 0; i < half; i++)
+        {
+            int limit = Math.floorDiv(arr[i], 5);
+            int lo = 0;
+            int hi = half;
+            while(lo < hi)
+            {
+                int mid = lo + (hi - lo) / 2;
+                if(right[mid] <= limit)
+                {
+                    lo = mid + 1;
+                }
+                else
+                {
+                    hi = mid;
+                }
+            }
+            ans += lo;
+        }
+        return ans;
     }
 }
