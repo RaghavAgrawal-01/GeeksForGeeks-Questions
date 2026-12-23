@@ -18,7 +18,6 @@ class Solution
                 ans.add(x);
             }
         }
-
         return ans;
     }
 }
