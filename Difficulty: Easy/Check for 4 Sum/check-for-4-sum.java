@@ -17,14 +17,12 @@ class Solution
             {
                 continue;
             }
-
             for(int j = i + 1; j < n - 2; j++)
             {
                 if(j > i + 1 && arr[j] == arr[j - 1])
                 {
                     continue;
                 }
-
                 int left = j + 1;
                 int right = n - 1;
 
@@ -46,7 +44,6 @@ class Solution
                 }
             }
         }
-
         return false;
     }
 }
