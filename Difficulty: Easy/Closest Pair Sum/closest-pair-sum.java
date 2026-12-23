@@ -10,14 +10,12 @@ class Solution
         }
 
         Arrays.sort(arr);
-
         int left = 0;
         int right = n - 1;
         int bestDiff = Integer.MAX_VALUE;
         int bestGap = -1;
         int bestA = 0;
         int bestB = 0;
-
         while(left < right)
         {
             int a = arr[left];
