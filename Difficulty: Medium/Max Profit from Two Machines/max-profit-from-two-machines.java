@@ -1,24 +1,40 @@
-class Solution {
-    public int maxProfit(int x, int y, int[] a, int[] b) {
-        // code here
+class Solution
+{
+    public int maxProfit(int x, int y, int[] a, int[] b)
+    {
         int n = a.length;
-        Integer[] idx = new Integer[n];
-        for (int i = 0; i < n; i++) idx[i] = i;
-        Arrays.sort(idx, (i, j) -> Math.abs(a[j] - b[j]) - Math.abs(a[i] - b[i]));
-        int profit = 0;
+        int[] diff = new int[n];
+        long total = 0;
+
         for(int i = 0; i < n; i++)
         {
-            int task = idx[i];
-            if((a[task] >= b[task] && x > 0) || y == 0)
+            total += b[i];
+            diff[i] = a[i] - b[i];
+        }
+
+        Arrays.sort(diff);
+
+        int minA = Math.max(0, n - y);
+        int maxA = Math.min(n, x);
+
+        int picked = 0;
+        for(int i = n - 1; i >= 0; i--)
+        {
+            if(picked < maxA && diff[i] > 0)
             {
-                profit += a[task];
-                x--;
+                total += diff[i];
+                picked++;
             }
-            else {
-                profit += b[task];
-                y--;
+            else if(picked < minA)
+            {
+                total += diff[i];
+                picked++;
+            }
+            else
+            {
+                break;
             }
         }
-        return profit;
+        return (int) total;
     }
 }
