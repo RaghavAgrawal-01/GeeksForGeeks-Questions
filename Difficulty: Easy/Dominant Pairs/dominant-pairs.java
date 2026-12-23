@@ -4,7 +4,6 @@ class Solution
     {
         int n = arr.length;
         int half = n / 2;
-
         int[] right = new int[half];
         for(int j = 0; j < half; j++)
         {
