@@ -15,7 +15,6 @@ class Solution
             {
                 right--;
             }
-
             if(left < right)
             {
                 char a = Character.toLowerCase(s.charAt(left));
