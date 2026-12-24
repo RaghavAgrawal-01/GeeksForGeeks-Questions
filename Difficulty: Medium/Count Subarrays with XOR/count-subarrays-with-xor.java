@@ -18,7 +18,6 @@ class Solution
             }
             freq.put(prefix, freq.getOrDefault(prefix, 0) + 1);
         }
-
         return count;
     }
 }
