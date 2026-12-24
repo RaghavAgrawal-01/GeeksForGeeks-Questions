@@ -1,23 +1,60 @@
-class Solution {
-    public int longestSubarray(int[] arr, int k) {
-        // Code Here
-        Map<Integer,Integer> firstIdx = new HashMap<>();
-        int s = 0, res = 0;
+class Solution
+{
+    private static class Node
+    {
+        int sum;
+        int idx;
+
+        Node(int sum, int idx)
+        {
+            this.sum = sum;
+            this.idx = idx;
+        }
+    }
+
+    public int longestSubarray(int[] arr, int k)
+    {
+        ArrayList<Node> mins = new ArrayList<>();
+        mins.add(new Node(0, -1));
+
+        int pref = 0;
+        int best = 0;
+
         for(int i = 0; i < arr.length; i++)
         {
-            s += arr[i] > k ? 1 : -1;
-            if(s > 0)
+            pref += (arr[i] > k) ? 1 : -1;
+
+            int target = pref - 1;
+            int lo = 0;
+            int hi = mins.size();
+            while(lo < hi)
             {
-                res = i + 1;
-            }
-            else{
-                firstIdx.putIfAbsent(s, i);
-                if(firstIdx.containsKey(s - 1))
+                int mid = lo + (hi - lo) / 2;
+                if(mins.get(mid).sum <= target)
                 {
-                    res = Math.max(res, i - firstIdx.get(s - 1));
+                    hi = mid;
+                }
+                else
+                {
+                    lo = mid + 1;
                 }
             }
+
+            if(lo < mins.size())
+            {
+                int len = i - mins.get(lo).idx;
+                if(len > best)
+                {
+                    best = len;
+                }
+            }
+
+            if(pref < mins.get(mins.size() - 1).sum)
+            {
+                mins.add(new Node(pref, i));
+            }
         }
-        return res;
+
+        return best;
     }
 }
