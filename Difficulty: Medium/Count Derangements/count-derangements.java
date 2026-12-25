@@ -1,28 +1,26 @@
-class Solution {
-    public int derangeCount(int n) {
-        // code here
-        int N = 1 << n;
-        int[][] dp = new int[n + 1][N];
-        for(int i = 0; i <= n; i++)
+class Solution
+{
+    public int derangeCount(int n)
+    {
+        if(n == 1)
         {
-            for(int j = 0; j < N; j++)
-            {
-                dp[i][j] = -1;
-            }
+            return 0;
         }
-        return f(0, 0, n, dp);
-    }
+        if(n == 2)
+        {
+            return 1;
+        }
 
-    private int f(int i, int mask, int n, int[][] dp) {
-        if(i == n) return 1;
-        if(dp[i][mask] != -1) return dp[i][mask];
-        int ans = 0;
-        for(int j = 0; j < n; j++) {
-            if((mask & (1 << j)) != 0) continue;
-            if(j == i) continue;
-            ans += f(i + 1, mask | (1 << j), n, dp);
+        int prev2 = 0;
+        int prev1 = 1;
+
+        for(int i = 3; i <= n; i++)
+        {
+            int cur = (i - 1) * (prev1 + prev2);
+            prev2 = prev1;
+            prev1 = cur;
         }
-        return dp[i][mask] = ans;
-        
+
+        return prev1;
     }
-};
+}
