@@ -1,0 +1,6 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/circle-and-lattice-points4257/1">Circle and Lattice Points</a></h2><h3>Difficulty Level : Difficulty: Easy</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given an integer<strong> r</strong>, representing the radius of a circle centered at the origin <strong>(0, 0)</strong>, find the total number of lattice points lying on the circumference of the circle. A lattice point is a point in 2-D space whose coordinates are both integers.</span></p><p><strong><span style="font-size: 18px;">Examples:</span></strong></p><pre><span style="font-size: 18px;"><strong>Input: </strong>r = 5<strong>
+Output: </strong>12<strong>
+Explanation: </strong>The lattice points are (0,5), (0,-5), (5,0), (-5,0), (3,4), (-3,4), (-3,-4), (3,-4), (4,3), (-4,3), (-4,-3), (4,-3).</span></pre><pre><span style="font-size: 18px;"><strong>Input: </strong>r = 88<strong>
+Output: </strong>4<strong>
+Explanation: </strong>The lattice points are (0,88), (88,0), (0,-88), (-88,0).</span>
+</pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Geometric</code>&nbsp;
