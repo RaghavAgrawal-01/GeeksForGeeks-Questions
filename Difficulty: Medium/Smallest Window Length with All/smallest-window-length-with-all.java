@@ -1,28 +1,43 @@
-class Solution {
-    public int findSubString(String str) {
-        // code here
-        Set<Character> st=new HashSet<>();
-        for(char i:str.toCharArray())
-        st.add(i);
-        int cnt=Integer.MAX_VALUE;
-        int r=0,l=0;
-        Map<Character,Integer> map=new LinkedHashMap<>();
-        while(r<str.length())
+class Solution
+{
+    public int findSubString(String s)
+    {
+        int n = s.length();
+        boolean[] present = new boolean[26];
+        int required = 0;
+        for(int i = 0; i < n; i++)
         {
-            map.put(str.charAt(r),map.getOrDefault(str.charAt(r),0)+1);
-            if(map.size()==st.size())
+            int idx = s.charAt(i) - 'a';
+            if(!present[idx])
             {
-                while(map.size()==st.size())
-                {
-                    cnt=Math.min(cnt,r-l+1);
-                    map.put(str.charAt(l),map.get(str.charAt(l))-1);
-                    if(map.get(str.charAt(l))==0)
-                    map.remove(str.charAt(l));
-                    l++;
-                }
+                present[idx] = true;
+                required++;
             }
-            r++;
         }
-        return cnt;
+        int[] freq = new int[26];
+        int formed = 0;
+        int left = 0;
+        int best = n;
+        for(int right = 0; right < n; right++)
+        {
+            int idx = s.charAt(right) - 'a';
+            if(freq[idx] == 0)
+            {
+                formed++;
+            }
+            freq[idx]++;
+            while(formed == required)
+            {
+                best = Math.min(best, right - left + 1);
+                int lIdx = s.charAt(left) - 'a';
+                freq[lIdx]--;
+                if(freq[lIdx] == 0)
+                {
+                    formed--;
+                }
+                left++;
+            }
+        }
+        return best;
     }
 }
