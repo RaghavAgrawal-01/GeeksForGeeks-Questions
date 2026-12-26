@@ -1,15 +1,30 @@
-// User function Template for Java
-class Solution {
-
-    public int maxWater(int arr[]) {
-        // Code Here
-        int n=arr.length, i=0, j=n-1, ans=0;
-        while(i<j)
+class Solution
+{
+    public int maxWater(int arr[])
+    {
+        int n = arr.length;
+        if(n < 2)
         {
-            ans=Math.max(ans, (j-i)* (Math.min(arr[i], arr[j])));
-            if(arr[i]<arr[j]) i++;
-            else j--;
+            return 0;
         }
-        return ans;
+        int left = 0;
+        int right = n - 1;
+        int best = 0;
+        while(left < right)
+        {
+            int width = right - left;
+            int height = Math.min(arr[left], arr[right]);
+            best = Math.max(best, width * height);
+
+            if(arr[left] < arr[right])
+            {
+                left++;
+            }
+            else
+            {
+                right--;
+            }
+        }
+        return best;
     }
 }
