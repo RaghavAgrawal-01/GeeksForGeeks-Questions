@@ -1,44 +1,41 @@
-// class Solution {
-//     public int maxWater(int arr[]) {
-//         // code here
-//         int l = 0, r = arr.length - 1, lmax = 0, rmax = 0, res = 0;
-//         while(l < r)
-//         {
-//             if(arr[l] < arr[r])
-//             {
-//                 lmax = Math.max(lmax, arr[l]);
-//                 res += lmax - arr[l++];
-//             }
-//             else {
-//                 rmax = Math.max(rmax, arr[r]);
-//                 res += rmax - arr[r--];
-//             }
-//         }
-//         return res;
-//     }
-// }
+class Solution
+{
+    public int maxWater(int arr[])
+    {
+        int left = 0;
+        int right = arr.length - 1;
+        int leftMax = 0;
+        int rightMax = 0;
+        int total = 0;
 
-
-
-
-
-
-
-class Solution {
-    public int maxWater(int[] arr) {
-        int l = 0, r = arr.length - 1, res = 0, lMax = 0, rMax = 0;
-        while(l < r)
+        while(left < right)
         {
-            if(arr[l] < arr[r])
+            if(arr[left] <= arr[right])
             {
-                lMax = lMax > arr[l] ? lMax : arr[l];
-                res += lMax - arr[l++];
+                if(arr[left] >= leftMax)
+                {
+                    leftMax = arr[left];
+                }
+                else
+                {
+                    total += leftMax - arr[left];
+                }
+                left++;
             }
-            else {
-                rMax = rMax > arr[r] ? rMax : arr[r];
-                res += rMax - arr[r--];
+            else
+            {
+                if(arr[right] >= rightMax)
+                {
+                    rightMax = arr[right];
+                }
+                else
+                {
+                    total += rightMax - arr[right];
+                }
+                right--;
             }
         }
-        return res;
+
+        return total;
     }
 }
