@@ -30,7 +30,6 @@ class Solution
                 remIndex.put(rem, i);
             }
         }
-
         return best;
     }
 }
