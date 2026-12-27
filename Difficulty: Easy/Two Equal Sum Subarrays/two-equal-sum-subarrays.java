@@ -1,21 +1,29 @@
-class Solution {
-    public boolean canSplit(int arr[]) {
-        // code here
-        int total = 0;
-        for(int num : arr)
+class Solution
+{
+    public boolean canSplit(int arr[])
+    {
+        long total = 0;
+        for(int x : arr)
         {
-            total += num;
+            total += x;
         }
-        if(total % 2 != 0) return false;
-        int prefixSum = 0;
+
+        if(total % 2 != 0)
+        {
+            return false;
+        }
+
+        long target = total / 2;
+        long prefix = 0;
         for(int i = 0; i < arr.length - 1; i++)
         {
-            prefixSum += arr[i];
-            if(prefixSum == total / 2)
+            prefix += arr[i];
+            if(prefix == target)
             {
                 return true;
             }
         }
+
         return false;
     }
 }
