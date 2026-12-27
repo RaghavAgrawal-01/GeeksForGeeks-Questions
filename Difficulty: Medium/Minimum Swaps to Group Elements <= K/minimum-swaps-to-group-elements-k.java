@@ -43,7 +43,6 @@ class Solution
                 ans = bad;
             }
         }
-
         return ans;
     }
 }
