@@ -1,29 +1,23 @@
-class Solution {
-    public ArrayList<Integer> findMean(int[] arr, int[][] queries) {
-        // code here
+class Solution
+{
+    public ArrayList<Integer> findMean(int[] arr, int[][] queries)
+    {
         int n = arr.length;
-        long[] prefix = new long[n];
-        prefix[0] = arr[0];
-        for(int i = 1; i < n; i++)
+        long[] pref = new long[n + 1];
+        for(int i = 0; i < n; i++)
         {
-            prefix[i] = prefix[i - 1] + arr[i];
+            pref[i + 1] = pref[i] + arr[i];
         }
-        ArrayList<Integer> result = new ArrayList<>();
-        for(int[] q : queries)
+
+        ArrayList<Integer> ans = new ArrayList<>(queries.length);
+        for(int i = 0; i < queries.length; i++)
         {
-            int l = q[0];
-            int r = q[1];
-            long sum;
-            if(l == 0) {
-                sum = prefix[r];
-            }
-            else {
-                sum = prefix[r] - prefix[l - 1];
-            }
-            int len = r - l + 1;
-            result.add((int)(sum / len));
+            int l = queries[i][0];
+            int r = queries[i][1];
+            long sum = pref[r + 1] - pref[l];
+            int count = r - l + 1;
+            ans.add((int) (sum / count));
         }
-       
-        return result;
+        return ans;
     }
 }
