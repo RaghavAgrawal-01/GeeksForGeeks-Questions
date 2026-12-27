@@ -1,6 +1,6 @@
 class Solution {
-    public int longestSubarray(int[] arr, int k) {
-        // code here
+    public int longestSubarray(int[] arr, int k)
+    {
         HashMap<Integer, Integer> prefixSum = new HashMap<>();
         int n=arr.length, sum=0, ans=0;
         for(int i=0; i<n; i++)
