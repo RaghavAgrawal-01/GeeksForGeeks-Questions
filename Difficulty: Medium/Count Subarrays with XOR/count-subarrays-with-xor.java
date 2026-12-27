@@ -4,7 +4,6 @@ class Solution
     {
         HashMap<Integer, Integer> freq = new HashMap<>();
         freq.put(0, 1);
-
         int prefix = 0;
         long count = 0L;
 
