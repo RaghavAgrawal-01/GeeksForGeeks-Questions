@@ -1,0 +1,5 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/average4856/1">Average of Prefixes</a></h2><h3>Difficulty Level : Difficulty: Easy</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given an array <strong>arr</strong>, find the floor of average of the prefix array at every index.&nbsp;</span></p><p><span style="font-size: 18px;"><strong>Examples:</strong></span></p><pre><span style="font-size: 18px;"><strong>Input: </strong>arr[] = [10, 20, 30, 40, 50]
+<strong>Output: </strong>[10, 15, 20, 25, 30] 
+<strong>Explanation:</strong> 10 / 1 = 10, (10 + 20) / 2 = 15, (10 + 20 + 30) / 3 = 20 and so on.
+</span></pre><pre><span style="font-size: 18px;"><strong>Input: </strong>arr[] = [12, 1]
+<strong>Output:</strong> [12, 6] </span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Arrays</code>&nbsp;<code>Mathematics</code>&nbsp;<code>Prefix Sum</code>&nbsp;
