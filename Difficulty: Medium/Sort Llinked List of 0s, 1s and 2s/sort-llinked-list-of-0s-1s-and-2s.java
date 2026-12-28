@@ -1,13 +1,3 @@
-/* class Node
-{
-    int data;
-    Node next;
-    Node(int data)
-    {
-        this.data = data;
-        next = null;
-    }
-}*/
 class Solution {
     static Node segregate(Node head) {
         // code here
