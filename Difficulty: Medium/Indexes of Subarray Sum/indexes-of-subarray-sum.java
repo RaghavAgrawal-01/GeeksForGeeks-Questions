@@ -1,16 +1,23 @@
-class Solution {
+class Solution
+{
     static ArrayList<Integer> subarraySum(int[] arr, int target)
     {
         ArrayList<Integer> ans = new ArrayList<>();
-        int n=arr.length , j=0, sum=0;
-        for(int i=0; i<n; i++)
+        int left = 0;
+        long sum = 0;
+
+        for(int right = 0; right < arr.length; right++)
         {
-            sum +=arr[i];
-            while(sum>target && j<i) sum-=arr[j++];
-            if(sum==target)
+            sum += arr[right];
+            while(sum > target && left <= right)
             {
-                ans.add(j+1);
-                ans.add(i+1);
+                sum -= arr[left];
+                left++;
+            }
+            if(sum == target && left <= right)
+            {
+                ans.add(left + 1);
+                ans.add(right + 1);
                 return ans;
             }
         }
