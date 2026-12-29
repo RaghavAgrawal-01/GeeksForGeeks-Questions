@@ -8,7 +8,6 @@ class Solution
         {
             pref[i + 1] = pref[i] + arr[i];
         }
-
         ArrayList<Integer> ans = new ArrayList<>(queries.length);
         for(int i = 0; i < queries.length; i++)
         {
