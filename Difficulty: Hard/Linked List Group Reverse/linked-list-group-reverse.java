@@ -1,4 +1,4 @@
-/*node class of the linked list
+/* Structure of linked list Node
 class Node
 {
     int data;
@@ -8,46 +8,44 @@ class Node
         data = key;
         next = null;
     }
-}
+}*/
 
-*/
-
-class Solution {
-    public static Node reverseKGroup(Node head, int k) {
-        // code here
-        if(head==null || head.next==null || k==1)
+class Solution
+{
+    public Node reverseKGroup(Node head, int k)
+    {
+        if(head == null || k <= 1)
         {
             return head;
         }
-        Node curr=head;
-        int count=1;
-        while(curr.next !=null && count <k)
+        Node dummy = new Node(0);
+        dummy.next = head;
+        Node groupPrev = dummy;
+        while(groupPrev.next != null)
         {
-            curr = curr.next;
-            count++;
+            Node groupStart = groupPrev.next;
+            Node kth = groupStart;
+            int count = 1;
+            while(count < k && kth.next != null)
+            {
+                kth = kth.next;
+                count++;
+            }
+            Node groupNext = kth.next;
+            Node prev = groupNext;
+            Node curr = groupStart;
+
+            while(curr != groupNext)
+            {
+                Node next = curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = next;
+            }
+
+            groupPrev.next = kth;
+            groupPrev = groupStart;
         }
-        Node re=null;
-        if(count==k)
-        {
-            re=reverseKGroup(curr.next, k);
-        }
-        curr.next=null;
-        Node rev=reverse(head);
-        head.next=re;
-        return rev;
-        
-    }
-    public static Node reverse(Node head)
-    {
-        Node currNode = head;
-        Node prevNode = null;
-        while(currNode !=null)
-        {
-            Node nextNode= currNode.next;
-            currNode.next=prevNode;
-            prevNode = currNode;
-            currNode = nextNode;
-        }
-        return prevNode;
+        return dummy.next;
     }
 }
