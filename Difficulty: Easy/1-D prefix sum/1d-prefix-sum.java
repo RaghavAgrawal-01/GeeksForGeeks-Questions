@@ -2,14 +2,13 @@ class Solution
 {
     public ArrayList<Integer> prefSum(int[] arr)
     {
-        ArrayList<Integer> ans = new ArrayList<>(arr.length);
+        ArrayList<Integer> prefixSum = new ArrayList<>(arr.length);
         int sum = 0;
-
         for(int x : arr)
         {
             sum += x;
-            ans.add(sum);
+            prefixSum.add(sum);
         }
-        return ans;
+        return prefixSum;
     }
 }
