@@ -1,24 +1,29 @@
-class Solution {
+class Solution
+{
     public int longestSubarray(int[] arr, int k)
     {
-        HashMap<Integer, Integer> prefixSum = new HashMap<>();
-        int n=arr.length, sum=0, ans=0;
-        for(int i=0; i<n; i++)
+        HashMap<Long, Integer> firstIndex = new HashMap<>();
+        firstIndex.put(0L, -1);
+        long prefix = 0;
+        long target = k;
+        int maxLen = 0;
+        for(int i = 0; i < arr.length; i++)
         {
-            sum+=arr[i];
-            if(sum==k)
+            prefix += arr[i];
+            long need = prefix - target;
+            if(firstIndex.containsKey(need))
             {
-                ans=i+1;
+                int len = i - firstIndex.get(need);
+                if(len > maxLen)
+                {
+                    maxLen = len;
+                }
             }
-            else if(prefixSum.get(sum-k)!=null)
+            if(!firstIndex.containsKey(prefix))
             {
-                    ans = Math.max(ans, i-prefixSum.get(sum-k));
-            }
-            if(prefixSum.get(sum)==null)
-            {
-                prefixSum.put(sum,i);
+                firstIndex.put(prefix, i);
             }
         }
-        return ans;
+        return maxLen;
     }
 }
