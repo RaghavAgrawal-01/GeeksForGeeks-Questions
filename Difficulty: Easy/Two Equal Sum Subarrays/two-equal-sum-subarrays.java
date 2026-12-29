@@ -7,12 +7,10 @@ class Solution
         {
             total += x;
         }
-
         if(total % 2 != 0)
         {
             return false;
         }
-
         long target = total / 2;
         long prefix = 0;
         for(int i = 0; i < arr.length - 1; i++)
@@ -23,7 +21,6 @@ class Solution
                 return true;
             }
         }
-
         return false;
     }
 }
