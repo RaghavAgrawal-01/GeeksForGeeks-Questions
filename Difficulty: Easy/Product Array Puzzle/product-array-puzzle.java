@@ -18,7 +18,6 @@ class Solution
             res[i] *= suffix;
             suffix *= arr[i];
         }
-
         return res;
     }
 }
