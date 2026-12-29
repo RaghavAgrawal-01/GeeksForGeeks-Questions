@@ -4,7 +4,6 @@ class Solution
     {
         int n = arr.length;
         int good = 0;
-
         for(int x : arr)
         {
             if(x <= k)
@@ -12,12 +11,10 @@ class Solution
                 good++;
             }
         }
-
         if(good <= 1)
         {
             return 0;
         }
-
         int bad = 0;
         for(int i = 0; i < good; i++)
         {
@@ -26,15 +23,14 @@ class Solution
                 bad++;
             }
         }
-
         int ans = bad;
-        for(int i = good; i < n; i++)
+        for(int i = 0; i < n - good; i++)
         {
-            if(arr[i - good] > k)
+            if(arr[i] > k)
             {
                 bad--;
             }
-            if(arr[i] > k)
+            if(arr[i + good] > k)
             {
                 bad++;
             }
