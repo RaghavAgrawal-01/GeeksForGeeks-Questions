@@ -7,7 +7,6 @@ class Solution
         {
             return 0;
         }
-
         int[] suffixMin = new int[n];
         int curMin = a.get(n - 1);
         for(int i = n - 1; i >= 0; i--)
@@ -19,7 +18,6 @@ class Solution
             }
             suffixMin[i] = curMin;
         }
-
         int prefixMax = a.get(0);
         int cuts = 0;
         for(int i = 0; i < n - 1; i++)
