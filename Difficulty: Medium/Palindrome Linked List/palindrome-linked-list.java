@@ -11,15 +11,12 @@ class Node {
 
 class Solution {
     public boolean isPalindrome(Node head) {
-        // code here
         if(head == null || head.next == null)
         {
             return true;
         }
-
         Node slow = head;
         Node fast = head;
-
         while(fast != null && fast.next != null)
         {
             slow = slow.next;
@@ -48,7 +45,6 @@ class Solution {
             firstHalf = firstHalf.next;
             secondHalf = secondHalf.next;
         }
-
         return true;
     }
 }
