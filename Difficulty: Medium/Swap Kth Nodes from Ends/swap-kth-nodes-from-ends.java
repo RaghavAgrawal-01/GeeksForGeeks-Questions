@@ -1,4 +1,4 @@
-/*
+/* Linked List Node Structure
 class Node {
     int data;
     Node next;
@@ -9,24 +9,73 @@ class Node {
     }
 }
 */
-class Solution {
-    public Node swapKth(Node head, int k) {
-        if (head == null) return head;
+
+class Solution
+{
+    public Node swapKth(Node head, int k)
+    {
+        if(head == null || k <= 0)
+        {
+            return head;
+        }
+
         int n = 0;
-        for (Node t = head; t != null; t = t.next) n++;
-        if (k > n || 2 * k - 1 == n) return head;
-        
-        Node x = head, y = head, px = null, py = null;
-        for (int i = 1; i < k; i++) { px = x; x = x.next; }
-        for (int i = 1; i < n - k + 1; i++) { py = y; y = y.next; }
-        
-        if (px != null) px.next = y; else head = y;
-        if (py != null) py.next = x; else head = x;
-        
+        Node curr = head;
+        while(curr != null)
+        {
+            n++;
+            curr = curr.next;
+        }
+
+        if(k > n)
+        {
+            return head;
+        }
+
+        int kEnd = n - k + 1;
+        if(k == kEnd)
+        {
+            return head;
+        }
+
+        Node prevX = null;
+        Node x = head;
+        for(int i = 1; i < k; i++)
+        {
+            prevX = x;
+            x = x.next;
+        }
+
+        Node prevY = null;
+        Node y = head;
+        for(int i = 1; i < kEnd; i++)
+        {
+            prevY = y;
+            y = y.next;
+        }
+
+        if(prevX != null)
+        {
+            prevX.next = y;
+        }
+        if(prevY != null)
+        {
+            prevY.next = x;
+        }
+
         Node temp = x.next;
         x.next = y.next;
         y.next = temp;
-        
+
+        if(k == 1)
+        {
+            head = y;
+        }
+        else if(kEnd == 1)
+        {
+            head = x;
+        }
+
         return head;
     }
 }
