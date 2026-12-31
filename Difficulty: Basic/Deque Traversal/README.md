@@ -1,0 +1,5 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/dequeue-traversal/1">Deque Traversal</a></h2><h3>Difficulty Level : Difficulty: Basic</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 18px;">Given a deque <strong>dq </strong>containing integer elements, traverse the deque and print all its elements in order.</span></p><p><span style="font-size: 18px;"><strong>Note</strong>: Print a newline at the end.</span></p><p><span style="font-size: 18px;"><strong>Examples:</strong></span></p><pre><span style="font-size: 18px;"><strong>Input:</strong> dq = [1, 2, 3, 4, 5]
+<strong>Output:</strong> 1 2 3 4 5
+<strong>Explanation:</strong> dq will look like [1, 2, 3, 4, 5].</span></pre><pre><span style="font-size: 18px;"><strong>Input: </strong>dq = [1]
+<strong>Output:</strong> 1
+<strong>Explanation:</strong> dq will look like [1].</span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Java</code>&nbsp;<code>STL</code>&nbsp;<code>Java-Collections</code>&nbsp;<code>Deque</code>&nbsp;
