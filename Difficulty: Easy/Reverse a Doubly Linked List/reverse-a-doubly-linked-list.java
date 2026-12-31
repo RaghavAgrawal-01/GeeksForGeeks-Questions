@@ -3,7 +3,6 @@ class Node {
     int data;
     Node next;
     Node prev;
-
     Node(int data) {
         this.data = data;
         this.next = null;
@@ -11,19 +10,26 @@ class Node {
     }
 }
 */
-class Solution {
-    public Node reverse(Node head) {
-        // code here
-        if(head == null || head.next == null) return head;
-        Node curr = head, temp;
+class Solution
+{
+    public Node reverse(Node head)
+    {
+        if(head == null || head.next == null)
+        {
+            return head;
+        }
+
+        Node curr = head;
+        Node newHead = null;
+
         while(curr != null)
         {
-            temp = curr.next;
+            Node nextNode = curr.next;
             curr.next = curr.prev;
-            curr.prev = temp;
-            if(temp == null) return curr;
-            curr = temp;
+            curr.prev = nextNode;
+            newHead = curr;
+            curr = nextNode;
         }
-        return head;
+        return newHead;
     }
 }
