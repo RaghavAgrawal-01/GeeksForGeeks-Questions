@@ -32,7 +32,6 @@ class Solution
                 tails.set(lo, x);
             }
         }
-
         return tails.size();
     }
 }
