@@ -1,18 +1,28 @@
-class Solution {
-    public int kBitFlips(int[] a, int k) {
-        // code here
-        int n = a.length, flips = 0, flip = 0;
+class Solution
+{
+    public int kBitFlips(int[] arr, int k)
+    {
+        int n = arr.length;
+        int[] diff = new int[n + 1];
+        int flips = 0;
+        int ops = 0;
+
         for(int i = 0; i < n; i++)
         {
-            if(i >= k && a[i - k] > 1) flip ^= 1;
-            if((a[i] ^ flip) == 0)
+            flips ^= diff[i];
+            int current = arr[i] ^ flips;
+
+            if(current == 0)
             {
-                if(i + k > n) return -1;
-                a[i] = 2;
-                flip ^= 1;
-                flips++;
+                if(i + k > n)
+                {
+                    return -1;
+                }
+                ops++;
+                flips ^= 1;
+                diff[i + k] ^= 1;
             }
         }
-        return flips;
+        return ops;
     }
 }
